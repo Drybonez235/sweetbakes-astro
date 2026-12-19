@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import Page from "../layouts/index.astro";
+import FAQSection from "../components/FAQSection.astro";
+import CTA from "../components/CallToAction.astro";
+import { FAQS } from "../data/faqs";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<Page
+  title="Frequently Asked Questions | Sweet Bakes Chicago"
+  description="Answers to common questions about ordering custom nut-free cakes, cottage bakery pickup, custom flavors, smash cakes, and food allergies at Sweet Bakes Chicago."
+  jsonLd={faqSchema}
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <header class="text-center space-y-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-brand-terracotta)] font-heading">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-base md:text-lg text-[var(--color-brand-dark-brown)] max-w-2xl mx-auto">
+        Everything you need to know about ordering made-to-order, 100% nut-free baked goods from our Chicago cottage bakery.
+      </p>
+    </header>
+
+    <section aria-label="Frequently Asked Questions">
+      <FAQSection faqs={FAQS} />
+    </section>
+
+    <section class="bg-gradient-to-br from-[var(--color-brand-teal)] via-[#6bb3a9] to-[var(--color-brand-grey-green)] rounded-3xl p-8 md:p-12 text-white text-center space-y-6 shadow-sm">
+      <h2 class="text-2xl md:text-3xl font-heading text-white!">Still Have Questions or Ready to Order?</h2>
+      <p class="max-w-xl mx-auto text-white text-base md:text-lg">
+        Send us your event date, number of servings, and any flavor or design ideas to get a custom quote.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <CTA message="Request a Quote" url="/contact/" variant="primary" size="lg" />
+        <CTA
+          message="View Cake Pricing"
+          url="/pricing/"
+          variant="outline"
+          size="lg"
+          className="!border-white !text-white hover:!bg-white hover:!text-[var(--color-brand-dark-brown)]"
+        />
+      </div>
+    </section>
+  </main>
+</Page>

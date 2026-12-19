@@ -1,0 +1,109 @@
+---
+import "../styles/global.css";
+import Page from "../layouts/index.astro";
+import CTA from "../components/CallToAction.astro";
+---
+
+<Page
+  title="Ordering & Pickup Policies | Sweet Bakes Chicago"
+  description="Review Sweet Bakes Chicago’s pickup policy, 2-week ordering lead time, payment terms, and order concerns policy for custom nut-free baked goods."
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <header class="text-center space-y-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-brand-terracotta)] font-heading">
+        Policies
+      </h1>
+      <p class="text-base md:text-lg text-[var(--color-brand-dark-brown)] max-w-2xl mx-auto">
+        Thank you for supporting Sweet Bakes Chicago! Please review our pickup and ordering policies before placing your order.
+      </p>
+    </header>
+
+    <!-- Pickup Policy -->
+    <section
+      id="pickup-policy"
+      class="bg-[var(--color-brand-light-cream)] border-2 border-[var(--color-brand-teal)] rounded-2xl p-6 md:p-8 shadow-sm space-y-4"
+    >
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--color-brand-brown)] font-heading">
+        Pickup Policy
+      </h2>
+      <div class="space-y-4 text-base md:text-lg text-[var(--color-brand-dark-brown)] leading-relaxed">
+        <p>
+          All orders must be picked up within <strong>one hour</strong> of the scheduled pickup time, unless other arrangements have been discussed and approved in advance.
+        </p>
+        <p>
+          If you are running late or need to make changes to your pickup time, please contact me as soon as possible so we can coordinate.
+        </p>
+        <p>
+          Orders that have not been picked up within <strong>48 hours</strong> of the scheduled pickup time will be considered abandoned and may be donated or given away. No refunds will be issued for abandoned orders.
+        </p>
+        <p class="italic text-[var(--color-brand-brown)]">
+          Thank you for respecting my time and the work that goes into creating each order. I appreciate your understanding and cooperation!
+        </p>
+      </div>
+    </section>
+
+    <!-- Ordering Policies -->
+    <section id="ordering-policies" class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--color-brand-brown)] font-heading">
+        Sweet Bakes Chicago – Ordering Policies
+      </h2>
+
+      <div class="space-y-6">
+        <article class="bg-[var(--color-brand-light-cream)] border border-[var(--color-brand-brown)]/15 rounded-2xl p-6 shadow-xs space-y-3">
+          <h3 class="text-xl font-bold text-[var(--color-brand-terracotta)] font-heading">
+            1. Ordering &amp; Lead Time
+          </h3>
+          <p class="text-base md:text-lg text-[var(--color-brand-dark-brown)] leading-relaxed">
+            All orders are made fresh and from scratch. Please allow a minimum of 2 weeks&apos; notice when placing an order. Availability is limited, and submitting an inquiry does not guarantee a booking. Orders are not confirmed until payment has been received.
+          </p>
+        </article>
+
+        <article class="bg-[var(--color-brand-light-cream)] border border-[var(--color-brand-brown)]/15 rounded-2xl p-6 shadow-xs space-y-3">
+          <h3 class="text-xl font-bold text-[var(--color-brand-terracotta)] font-heading">
+            2. Payment
+          </h3>
+          <p class="text-base md:text-lg text-[var(--color-brand-dark-brown)] leading-relaxed">
+            Orders totaling less than $200 must be paid in full to secure your order.
+          </p>
+        </article>
+
+        <article class="bg-[var(--color-brand-light-cream)] border border-[var(--color-brand-brown)]/15 rounded-2xl p-6 shadow-xs space-y-3">
+          <h3 class="text-xl font-bold text-[var(--color-brand-terracotta)] font-heading">
+            3. Order Concerns
+          </h3>
+          <div class="space-y-3 text-base md:text-lg text-[var(--color-brand-dark-brown)] leading-relaxed">
+            <p>
+              Your satisfaction is important to me! If there is an issue with your order, please bring it to my attention at the time of pickup or delivery whenever possible. This gives me the best opportunity to address the concern and make any necessary adjustments before the order leaves my care.
+            </p>
+            <p>
+              Once an order has been picked up or delivered, resolving issues can be more complicated, especially with perishable and custom-made products.
+            </p>
+            <p>
+              If you notice a concern after pickup or delivery, please contact me within 24 hours and include photos of the issue. All concerns will be reviewed on an individual basis.
+            </p>
+            <p>
+              While refunds or replacements cannot be guaranteed, I will always do my best to work toward a reasonable resolution.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-gradient-to-br from-[var(--color-brand-teal)] via-[#6bb3a9] to-[var(--color-brand-grey-green)] rounded-3xl p-8 md:p-12 text-white text-center space-y-6 shadow-sm">
+      <h2 class="text-2xl md:text-3xl font-heading text-white!">Need to Coordinate Pickup or Place an Order?</h2>
+      <p class="max-w-xl mx-auto text-white text-base md:text-lg">
+        Reach out anytime with questions, pickup updates, or custom order requests.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <CTA message="Contact Us" url="/contact/" variant="primary" size="lg" />
+        <CTA
+          message="Read Our FAQ"
+          url="/faq/"
+          variant="outline"
+          size="lg"
+          className="!border-white !text-white hover:!bg-white hover:!text-[var(--color-brand-dark-brown)]"
+        />
+      </div>
+    </section>
+  </main>
+</Page>

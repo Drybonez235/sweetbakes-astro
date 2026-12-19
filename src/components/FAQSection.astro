@@ -1,0 +1,34 @@
+---
+import type { FAQItem } from "../data/faqs";
+
+interface Props {
+  faqs: FAQItem[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="space-y-4">
+  {faqs.map((faq, index) => (
+    <details
+      class="group bg-[var(--color-brand-light-cream)] border border-[var(--color-brand-brown)]/15 rounded-2xl shadow-xs transition-colors open:border-[var(--color-brand-teal)]"
+      open={index === 0}
+    >
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 text-left font-heading text-lg md:text-xl font-semibold text-[var(--color-brand-brown)] hover:text-[var(--color-brand-terracotta)] transition-colors">
+        <span>{faq.question}</span>
+        <svg
+          class="w-5 h-5 shrink-0 text-[var(--color-brand-teal)] transition-transform duration-200 group-open:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </summary>
+      <div class="px-6 pb-5 pt-1 text-base md:text-lg text-[var(--color-brand-dark-brown)] leading-relaxed border-t border-[var(--color-brand-brown)]/10">
+        <p>{faq.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
